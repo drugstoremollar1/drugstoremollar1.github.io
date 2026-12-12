@@ -206,11 +206,8 @@
     <p class="sub">Los otros negocios nos quedan lejos a todos. Contanos qué te hace ir hasta Cerrillos o Salta y vemos de traerlo al barrio. Es anónima y tarda un minuto.</p>
     <form class="encuesta" id="form-encuesta">
       <fieldset>
-        <legend>Marcá todo lo que te gustaría encontrar acá</legend>
-        <div class="opciones" id="opciones"></div>
-        <label class="otro">Otra cosa:
-          <input type="text" name="otro" maxlength="200" placeholder="Ej: pilas, hielo, semillas…">
-        </label>
+        <legend>¿Qué te gustaría encontrar acá?</legend>
+        <textarea name="otro" rows="3" maxlength="500" placeholder="Escribí lo que se te ocurra, todo suma"></textarea>
       </fieldset>
       <fieldset>
         <legend>¿Qué es lo que más seguido tenés que salir a buscar lejos?</legend>
@@ -277,12 +274,7 @@ const CONFIG = {
     campos: {
       rubros: "entry.1874008383", otro: "entry.1868697987",
       lejos: "entry.711746462", frecuencia: "entry.181547930"
-    },
-    opciones: ["Verdulería y frutas","Carnicería / fiambres","Panadería","Lácteos y congelados",
-      "Productos de farmacia de venta libre","Alimento para mascotas","Ferretería básica",
-      "Librería / útiles escolares","Carga virtual / recargas","Pago de servicios",
-      "Garrafas","Carbón y leña","Delivery a domicilio"]
-  }
+    }  }
 };
 /* ========================================================= */
 
@@ -315,18 +307,12 @@ document.getElementById("anio").textContent = new Date().getFullYear();
 
 // ---- Encuesta ----
 const E = CONFIG.encuesta;
-const cont = document.getElementById("opciones");
-E.opciones.forEach(o => {
-  const l = document.createElement("label"); l.className = "chip";
-  l.innerHTML = `<input type="checkbox" name="rubros" value="${o}"><span>${o}</span>`;
-  cont.appendChild(l);
-});
 document.getElementById("form-encuesta").addEventListener("submit", async ev => {
   ev.preventDefault();
   const f = ev.target, fd = new FormData(f);
-  const rubros = fd.getAll("rubros"), otro = (fd.get("otro")||"").trim(),
+  const rubros = [], otro = (fd.get("otro")||"").trim(),
         lejos = (fd.get("lejos")||"").trim(), frec = fd.get("frecuencia")||"";
-  if (!rubros.length && !otro && !lejos) { alertaSuave("Marcá o escribí al menos una cosa 🙂"); return; }
+  if (!otro && !lejos) { alertaSuave("Escribí al menos una cosa 🙂"); return; }
   const btn = f.querySelector("button"); btn.disabled = true;
   if (E.formId) {
     const out = new FormData();
