@@ -38,7 +38,7 @@
   .nav a.mini{font-family:"Zilla Slab";font-weight:700;text-decoration:none;color:var(--oliva);font-size:1rem}
 
   /* Portada */
-  .hero{position:relative;overflow:hidden;padding:56px 0 130px;
+  .hero{position:relative;overflow:hidden;padding:56px 0 250px;
     background:radial-gradient(ellipse at 70% 30%,var(--papel),var(--crema) 70%)}
   .hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center}
   .hero h1{font-size:clamp(2.4rem,6.5vw,4.4rem);letter-spacing:.005em}
@@ -55,7 +55,8 @@
   .btn-wa{background:var(--wa);color:#fff}
   .btn-sec{background:var(--papel);border:2px solid var(--cafe);color:var(--cafe)}
   .btn svg{width:20px;height:20px;flex:none}
-  .cerros{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:120px;display:block}
+  .cerros{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:300px;display:block;z-index:0}
+  .hero .wrap{position:relative;z-index:1}
 
   /* Secciones */
   section{padding:72px 0}
@@ -119,7 +120,8 @@
   @media (max-width:780px){
     .hero .wrap{grid-template-columns:1fr}
     .hero-logo{order:-1;max-width:230px}
-    .hero{padding:32px 0 110px;text-align:center}
+    .hero{padding:32px 0 190px;text-align:center}
+    .cerros{height:230px}
     .hero p{margin-left:auto;margin-right:auto}
     .botones{justify-content:center}
     .dos{grid-template-columns:1fr}
@@ -153,11 +155,45 @@
     </div>
     <img class="hero-logo" src="logo.webp" alt="Logo Drugstore Mollar I">
   </div>
-  <!-- Silueta de cerros, en los verdes del logo -->
-  <svg class="cerros" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
-    <path fill="#6f7d34" opacity=".35" d="M0 78 L160 40 L300 70 L470 14 L560 34 L700 60 L880 22 L1060 66 L1240 20 L1440 56 V120 H0Z"/>
-    <path fill="#4e5a1c" opacity=".7" d="M0 94 L210 60 L380 90 L600 44 L640 52 L820 88 L1000 50 L1210 90 L1440 64 V120 H0Z"/>
-    <path fill="#4e5a1c" d="M0 108 L250 92 L480 108 L720 86 L960 106 L1190 90 L1440 104 V120 H0Z"/>
+  <!-- Paisaje salteño: cordillera, cerros de colores y cardones -->
+  <svg class="cerros" viewBox="0 0 1440 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#fbf0dc" stop-opacity="0"/>
+        <stop offset="1" stop-color="#f4d9a8" stop-opacity=".55"/>
+      </linearGradient>
+      <g id="cardon">
+        <path d="M-6 0 V-78 Q-6 -88 0 -88 Q6 -88 6 -78 V0Z"/>
+        <path d="M-6 -34 H-18 Q-24 -34 -24 -40 V-62 Q-24 -68 -19 -68 Q-14 -68 -14 -62 V-44 H-6Z"/>
+        <path d="M6 -46 H16 Q22 -46 22 -52 V-70 Q22 -76 17 -76 Q12 -76 12 -70 V-56 H6Z"/>
+      </g>
+    </defs>
+    <rect width="1440" height="300" fill="url(#cielo)"/>
+    <circle cx="300" cy="150" r="46" fill="#f3c46b" opacity=".55"/>
+    <!-- cordillera nevada al fondo -->
+    <path fill="#a7ae9c" opacity=".55" d="M0 170 L90 120 L150 140 L240 70 L300 105 L380 60 L470 118 L560 84 L650 128 L760 66 L840 100 L930 52 L1020 108 L1110 78 L1200 118 L1300 62 L1380 96 L1440 80 V300 H0Z"/>
+    <path fill="#fffaf0" opacity=".8" d="M240 70 L262 84 L250 86 L236 80 L222 88Z M380 60 L400 73 L388 74 L376 70 L362 78Z M760 66 L782 80 L768 81 L756 77 L742 86Z M930 52 L954 67 L940 68 L928 64 L912 72Z M1300 62 L1322 76 L1308 77 L1296 73 L1282 81Z"/>
+    <!-- cerros de colores -->
+    <path fill="#c27a45" opacity=".85" d="M0 205 Q120 150 230 176 T470 160 T720 186 T980 150 T1220 178 T1440 160 V300 H0Z"/>
+    <path fill="#d9a55a" opacity=".9" d="M0 222 Q150 188 300 206 T620 196 T900 214 T1180 190 T1440 206 V300 H0Z"/>
+    <path fill="#a8543a" opacity=".55" d="M0 236 Q180 214 360 228 T740 222 T1100 236 T1440 224 V300 H0Z"/>
+    <!-- lomas verdes del valle -->
+    <path fill="#6f7d34" d="M0 250 Q200 226 420 244 T860 240 T1260 248 T1440 238 V300 H0Z"/>
+    <path fill="#4e5a1c" d="M0 272 Q240 256 520 268 T1040 264 T1440 266 V300 H0Z"/>
+    <!-- cardones -->
+    <g fill="#3a4413">
+      <use href="#cardon" transform="translate(110 266) scale(.9)"/>
+      <use href="#cardon" transform="translate(160 270) scale(.55)"/>
+      <use href="#cardon" transform="translate(520 268) scale(.7)"/>
+      <use href="#cardon" transform="translate(905 266) scale(1)"/>
+      <use href="#cardon" transform="translate(950 270) scale(.6)"/>
+      <use href="#cardon" transform="translate(1330 268) scale(.8)"/>
+    </g>
+    <g fill="#5e6a2a" opacity=".8">
+      <use href="#cardon" transform="translate(340 246) scale(.35)"/>
+      <use href="#cardon" transform="translate(700 244) scale(.4)"/>
+      <use href="#cardon" transform="translate(1180 248) scale(.35)"/>
+    </g>
   </svg>
 </div>
 
