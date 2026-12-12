@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drugstore Mollar I · Cerrillos, Salta</title>
+<meta name="description" content="Drugstore en barrio El Mollar I, Cerrillos, Salta. Bebidas, almacén, golosinas y más, cerca de tu casa. Pedí por WhatsApp al 387 459-9143.">
+<meta property="og:title" content="Drugstore Mollar I">
+<meta property="og:description" content="Tu drugstore de barrio en El Mollar I, Cerrillos, Salta.">
+<meta property="og:image" content="logo.webp">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#4e5a1c">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Zilla+Slab:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cafe:#5a2a12; --cafe-osc:#3c1b08; --oliva:#4e5a1c; --oliva-claro:#6f7d34;
+    --crema:#fbf0dc; --papel:#fff8ea; --borde:#e8d6b4; --gris:#6e5d4c; --wa:#1f9d55;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,system-ui,sans-serif;background:var(--crema);color:var(--cafe-osc);line-height:1.55}
+  h1,h2{font-family:"Alfa Slab One",Georgia,serif;font-weight:400;line-height:1.05;color:var(--cafe)}
+  h3,.slab{font-family:"Zilla Slab",Georgia,serif;font-weight:700}
+  a{color:inherit}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+
+  /* Barra superior */
+  header{position:sticky;top:0;z-index:10;background:rgba(251,240,220,.93);backdrop-filter:blur(8px);border-bottom:2px solid var(--cafe)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .marca{display:flex;align-items:center;gap:10px;text-decoration:none}
+  .marca img{width:44px;height:44px}
+  .marca b{font-family:"Alfa Slab One";font-weight:400;font-size:1.1rem;color:var(--cafe);letter-spacing:.02em}
+  .marca small{display:block;font-family:"Zilla Slab";font-weight:700;color:var(--oliva);font-size:.8rem;letter-spacing:.18em;margin-top:-2px}
+  .nav a.mini{font-family:"Zilla Slab";font-weight:700;text-decoration:none;color:var(--oliva);font-size:1rem}
+
+  /* Portada */
+  .hero{position:relative;overflow:hidden;padding:56px 0 130px;
+    background:radial-gradient(ellipse at 70% 30%,var(--papel),var(--crema) 70%)}
+  .hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center}
+  .hero h1{font-size:clamp(2.4rem,6.5vw,4.4rem);letter-spacing:.005em}
+  .hero h1 em{font-style:normal;color:var(--oliva)}
+  .hero p{font-size:1.12rem;color:var(--gris);max-width:44ch;margin:18px 0 28px}
+  .hero-logo{width:100%;max-width:360px;justify-self:center;filter:drop-shadow(0 14px 26px rgba(60,27,8,.25))}
+  .estado{display:inline-flex;align-items:center;gap:8px;font-family:"Zilla Slab";font-weight:700;font-size:.98rem;background:var(--papel);border:1.5px solid var(--cafe);border-radius:99px;padding:5px 14px;margin-bottom:20px}
+  .punto{width:10px;height:10px;border-radius:50%;background:#aaa}
+  .abierto .punto{background:var(--wa);box-shadow:0 0 0 4px rgba(31,157,85,.2)}
+  .cerrado .punto{background:#b23a1e}
+  .botones{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:12px;font-weight:600;text-decoration:none;font-size:1rem;transition:transform .15s,box-shadow .15s}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(60,27,8,.18)}
+  .btn-wa{background:var(--wa);color:#fff}
+  .btn-sec{background:var(--papel);border:2px solid var(--cafe);color:var(--cafe)}
+  .btn svg{width:20px;height:20px;flex:none}
+  .cerros{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:120px;display:block}
+
+  /* Secciones */
+  section{padding:72px 0}
+  .tit{font-size:clamp(1.8rem,4.4vw,2.6rem);margin-bottom:10px}
+  .cinta{display:inline-block;background:var(--oliva);color:var(--papel);font-family:"Zilla Slab";font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:.82rem;padding:5px 16px;margin-bottom:14px;clip-path:polygon(0 0,100% 0,96% 50%,100% 100%,0 100%,4% 50%)}
+  .sub{color:var(--gris);margin-bottom:34px;max-width:52ch}
+  .grilla{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+  .rubro{background:var(--papel);border:1.5px solid var(--borde);border-radius:16px;padding:22px;position:relative}
+  .rubro::before{content:"";position:absolute;inset:6px;border:1px solid var(--borde);border-radius:11px;pointer-events:none}
+  .rubro .ico{font-size:1.8rem;margin-bottom:8px}
+  .rubro h3{font-size:1.3rem;color:var(--cafe);margin-bottom:4px}
+  .rubro p{color:var(--gris);font-size:.95rem}
+
+  .verde{background:var(--oliva);color:var(--papel)}
+  .verde h2{color:var(--papel)}
+  .verde .cinta{background:var(--cafe)}
+  .verde .sub{color:#e3e2c4}
+  .dos{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+  .horarios{list-style:none;border-top:1px solid rgba(255,248,234,.3)}
+  .horarios li{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid rgba(255,248,234,.3)}
+  .horarios li span:first-child{font-family:"Zilla Slab";font-weight:700;font-size:1.05rem}
+  .horarios li.hoy{color:#f3d98a}
+  .mapa{border-radius:16px;overflow:hidden;border:3px solid var(--papel);aspect-ratio:4/3;background:#3b4412}
+  .mapa iframe{width:100%;height:100%;border:0;display:block}
+  .dir{margin-top:14px}
+  .dir a{color:#f3d98a;font-weight:600}
+
+  .pedido{background:var(--cafe);color:var(--papel);border-radius:22px;padding:46px 30px;text-align:center;border:3px double var(--borde);outline:6px solid var(--cafe)}
+  .pedido h2{color:var(--papel)}
+  .pedido p{opacity:.9;margin:8px auto 22px;max-width:44ch}
+  .pedido .tel{font-family:"Alfa Slab One";font-size:clamp(1.6rem,5vw,2.3rem);color:#f3d98a;margin-bottom:22px;letter-spacing:.03em}
+
+  /* Encuesta */
+  #encuesta{padding-bottom:20px}
+  .encuesta{background:var(--papel);border:1.5px solid var(--borde);border-radius:20px;padding:28px;max-width:760px}
+  .encuesta fieldset{border:0;margin-bottom:24px}
+  .encuesta legend{font-family:"Zilla Slab";font-weight:700;font-size:1.2rem;color:var(--cafe);margin-bottom:12px}
+  .opciones{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+  .chip{position:relative}
+  .chip input{position:absolute;opacity:0}
+  .chip span{display:inline-block;padding:8px 14px;border:1.5px solid var(--borde);border-radius:99px;background:#fff;cursor:pointer;font-size:.95rem;transition:all .12s}
+  .chip input:checked + span{background:var(--oliva);border-color:var(--oliva);color:var(--papel)}
+  .chip input:focus-visible + span{outline:2px solid var(--cafe);outline-offset:2px}
+  .otro{display:block;font-size:.95rem;color:var(--gris)}
+  .encuesta input[type=text],.encuesta textarea{width:100%;margin-top:6px;padding:12px 14px;border:1.5px solid var(--borde);border-radius:12px;font:inherit;background:#fff;color:var(--cafe-osc)}
+  .encuesta input[type=text]:focus,.encuesta textarea:focus{outline:none;border-color:var(--oliva)}
+  .radios{display:grid;gap:8px}
+  .radios label{display:flex;gap:10px;align-items:center;cursor:pointer}
+  .radios input{accent-color:var(--oliva);width:18px;height:18px}
+  .btn-enviar{background:var(--cafe);color:var(--papel);border:0;cursor:pointer;font:600 1rem Inter,sans-serif}
+  .btn-enviar[disabled]{opacity:.6;cursor:wait}
+  .gracias{margin-top:14px;font-family:"Zilla Slab";font-weight:700;font-size:1.15rem;color:var(--oliva)}
+
+  footer{padding:36px 0 90px;color:var(--gris);font-size:.88rem;text-align:center}
+  footer img{width:64px;height:64px;display:block;margin:0 auto 10px}
+
+  /* WhatsApp flotante */
+  .flotante{position:fixed;right:18px;bottom:18px;width:58px;height:58px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25);z-index:20}
+  .flotante svg{width:30px;height:30px;fill:#fff}
+
+  @media (max-width:780px){
+    .hero .wrap{grid-template-columns:1fr}
+    .hero-logo{order:-1;max-width:230px}
+    .hero{padding:32px 0 110px;text-align:center}
+    .hero p{margin-left:auto;margin-right:auto}
+    .botones{justify-content:center}
+    .dos{grid-template-columns:1fr}
+    section{padding:56px 0}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#" class="marca"><img src="favicon.png" alt=""><span><b>DRUGSTORE</b><small>MOLLAR I</small></span></a>
+    <a href="#donde" class="mini">Cómo llegar →</a>
+  </div>
+</header>
+
+<!-- PORTADA -->
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <div class="estado" id="estado"><span class="punto"></span><span id="estado-txt">Consultá horarios</span></div>
+      <h1>Lo que te falta, <em>a la vuelta de casa.</em></h1>
+      <p>El drugstore del barrio El Mollar I, en Cerrillos. Bebidas frías, almacén, golosinas y lo de todos los días, sin ir hasta el centro.</p>
+      <div class="botones">
+        <a class="btn btn-wa js-wa" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3.1s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.8-.1 1.4Z"/></svg>
+          Pedí por WhatsApp
+        </a>
+        <a class="btn btn-sec" href="#encuesta">¿Qué querés que vendamos?</a>
+      </div>
+    </div>
+    <img class="hero-logo" src="logo.webp" alt="Logo Drugstore Mollar I">
+  </div>
+  <!-- Silueta de cerros, en los verdes del logo -->
+  <svg class="cerros" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#6f7d34" opacity=".35" d="M0 78 L160 40 L300 70 L470 14 L560 34 L700 60 L880 22 L1060 66 L1240 20 L1440 56 V120 H0Z"/>
+    <path fill="#4e5a1c" opacity=".7" d="M0 94 L210 60 L380 90 L600 44 L640 52 L820 88 L1000 50 L1210 90 L1440 64 V120 H0Z"/>
+    <path fill="#4e5a1c" d="M0 108 L250 92 L480 108 L720 86 L960 106 L1190 90 L1440 104 V120 H0Z"/>
+  </svg>
+</div>
+
+<!-- QUÉ VENDEMOS — EDITAR: ajustá los rubros a lo que realmente vende el negocio -->
+<section>
+  <div class="wrap">
+    <span class="cinta">Del barrio</span>
+    <h2 class="tit">Qué vas a encontrar</h2>
+    <p class="sub">Un poco de todo para resolver el día sin salir del Mollar.</p>
+    <div class="grilla">
+      <div class="rubro"><div class="ico">🥤</div><h3>Bebidas frías</h3><p>Gaseosas, aguas, jugos, cervezas y hielo.</p></div>
+      <div class="rubro"><div class="ico">🛒</div><h3>Almacén</h3><p>Lo básico de la cocina: yerba, azúcar, fideos, lácteos, pan.</p></div>
+      <div class="rubro"><div class="ico">🍫</div><h3>Golosinas y snacks</h3><p>Chocolates, alfajores, galletitas, papas fritas.</p></div>
+      <div class="rubro"><div class="ico">🧴</div><h3>Limpieza e higiene</h3><p>Artículos de limpieza y cuidado personal.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- HORARIOS + MAPA -->
+<section class="verde" id="donde">
+  <div class="wrap dos">
+    <div>
+      <span class="cinta">Horarios</span>
+      <h2 class="tit">Cuándo venir</h2>
+      <p class="sub">Si tenés dudas, escribinos antes de venir.</p>
+      <ul class="horarios" id="lista-horarios"></ul>
+    </div>
+    <div>
+      <span class="cinta">Ubicación</span>
+      <h2 class="tit">Dónde estamos</h2>
+      <p class="sub">Barrio El Mollar I, Ruta 24 km 5 · Mza 25 C, casa 1 · Cerrillos, Salta.</p>
+      <div class="mapa">
+        <iframe loading="lazy" title="Mapa del Drugstore Mollar I"
+          src="https://maps.google.com/maps?q=-24.8998942,-65.534305&z=16&output=embed"></iframe>
+      </div>
+      <p class="dir"><a href="https://www.google.com/maps/dir/?api=1&destination=-24.8998942,-65.534305" target="_blank" rel="noopener">Abrir indicaciones en Google Maps →</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- ENCUESTA -->
+<section id="encuesta">
+  <div class="wrap">
+    <span class="cinta">Encuesta</span>
+    <h2 class="tit">¿Qué te gustaría que vendamos?</h2>
+    <p class="sub">Los otros negocios nos quedan lejos a todos. Contanos qué te hace ir hasta Cerrillos o Salta y vemos de traerlo al barrio. Es anónima y tarda un minuto.</p>
+    <form class="encuesta" id="form-encuesta">
+      <fieldset>
+        <legend>Marcá todo lo que te gustaría encontrar acá</legend>
+        <div class="opciones" id="opciones"></div>
+        <label class="otro">Otra cosa:
+          <input type="text" name="otro" maxlength="200" placeholder="Ej: pilas, hielo, semillas…">
+        </label>
+      </fieldset>
+      <fieldset>
+        <legend>¿Qué es lo que más seguido tenés que salir a buscar lejos?</legend>
+        <textarea name="lejos" rows="3" maxlength="500" placeholder="Contanos con tus palabras"></textarea>
+      </fieldset>
+      <fieldset>
+        <legend>¿Cada cuánto venís al drugstore?</legend>
+        <div class="radios">
+          <label><input type="radio" name="frecuencia" value="Todos los días"> Todos los días</label>
+          <label><input type="radio" name="frecuencia" value="Varias veces por semana"> Varias veces por semana</label>
+          <label><input type="radio" name="frecuencia" value="De vez en cuando"> De vez en cuando</label>
+          <label><input type="radio" name="frecuencia" value="Todavía no vine"> Todavía no vine</label>
+        </div>
+      </fieldset>
+      <button type="submit" class="btn btn-enviar">Enviar respuesta</button>
+      <p class="gracias" id="gracias" hidden>¡Gracias! Vamos a leer todas las respuestas.</p>
+    </form>
+  </div>
+</section>
+
+<!-- LLAMADO FINAL -->
+<section>
+  <div class="wrap">
+    <div class="pedido">
+      <h2 class="tit">¿Querés encargar algo?</h2>
+      <p>Mandanos tu lista por WhatsApp y te avisamos cuando esté lista para retirar.</p>
+      <div class="tel" id="tel"></div>
+      <a class="btn btn-wa js-wa" href="#" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><img src="favicon.png" alt="">Drugstore Mollar I · Ruta 24 km 5, Mza 25 C casa 1, El Mollar I, Cerrillos, Salta · <span id="anio"></span></div>
+</footer>
+
+<a class="flotante js-wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3.1s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.8-.1 1.4Z"/></svg>
+</a>
+
+<script>
+/* =========================================================
+   CONFIGURACIÓN — EDITÁ SOLO ESTA PARTE
+   ========================================================= */
+const CONFIG = {
+  whatsapp: "5493874599143",          // 549 + característica + número, sin espacios
+  telefonoVisible: "387 459-9143",
+  mensaje: "Hola! Quería hacer un pedido en el Drugstore Mollar I",
+  // Horarios (0 = domingo ... 6 = sábado). "HH:MM-HH:MM", varios turnos con coma. Cerrado: "".
+  // Corte todos los días de 16:00 a 18:30
+  horarios: {
+    1: "09:00-16:00,18:30-21:30",
+    2: "09:00-16:00,18:30-21:30",
+    3: "09:00-16:00,18:30-21:30",
+    4: "09:00-16:00,18:30-21:30",
+    5: "09:00-16:00,18:30-22:00",
+    6: "09:00-16:00,18:30-22:00",
+    0: "12:00-15:00,19:00-21:00"
+  },
+  // Encuesta: las respuestas se guardan en un Formulario de Google (cuenta del drugstore).
+  // Si formId queda vacío, la encuesta se manda por WhatsApp como respaldo.
+  encuesta: {
+    formId: "1FAIpQLSe66As7_liF0zPUq2QQ2h3eMrbcy5Vv_wH0Y6xPhm5RPeswgw",
+    campos: {
+      rubros: "entry.1874008383", otro: "entry.1868697987",
+      lejos: "entry.711746462", frecuencia: "entry.181547930"
+    },
+    opciones: ["Verdulería y frutas","Carnicería / fiambres","Panadería","Lácteos y congelados",
+      "Productos de farmacia de venta libre","Alimento para mascotas","Ferretería básica",
+      "Librería / útiles escolares","Carga virtual / recargas","Pago de servicios",
+      "Garrafas","Carbón y leña","Delivery a domicilio"]
+  }
+};
+/* ========================================================= */
+
+const dias = ["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];
+const orden = [1,2,3,4,5,6,0];
+
+const wa = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(CONFIG.mensaje);
+document.querySelectorAll(".js-wa").forEach(a => a.href = wa);
+document.getElementById("tel").textContent = CONFIG.telefonoVisible;
+
+const ahora = new Date(new Date().toLocaleString("en-US",{timeZone:"America/Argentina/Salta"}));
+const hoy = ahora.getDay();
+const minAhora = ahora.getHours()*60 + ahora.getMinutes();
+const aMin = t => { const [h,m] = t.split(":").map(Number); return (h===0&&m===0) ? 1440 : h*60+m; };
+
+const ul = document.getElementById("lista-horarios");
+orden.forEach(d => {
+  const li = document.createElement("li");
+  if (d === hoy) li.className = "hoy";
+  const txt = CONFIG.horarios[d] ? CONFIG.horarios[d].split(",").map(r => r.replace("-"," a ")).join(" y ") : "Cerrado";
+  li.innerHTML = `<span>${dias[d]}${d===hoy?" (hoy)":""}</span><span>${txt}</span>`;
+  ul.appendChild(li);
+});
+
+const turnos = (CONFIG.horarios[hoy]||"").split(",").filter(Boolean);
+const abierto = turnos.some(r => { const [a,b] = r.split("-"); return minAhora >= aMin(a) && minAhora < aMin(b); });
+document.getElementById("estado").classList.add(abierto ? "abierto" : "cerrado");
+document.getElementById("estado-txt").textContent = abierto ? "Abierto ahora" : "Cerrado ahora";
+document.getElementById("anio").textContent = new Date().getFullYear();
+
+// ---- Encuesta ----
+const E = CONFIG.encuesta;
+const cont = document.getElementById("opciones");
+E.opciones.forEach(o => {
+  const l = document.createElement("label"); l.className = "chip";
+  l.innerHTML = `<input type="checkbox" name="rubros" value="${o}"><span>${o}</span>`;
+  cont.appendChild(l);
+});
+document.getElementById("form-encuesta").addEventListener("submit", async ev => {
+  ev.preventDefault();
+  const f = ev.target, fd = new FormData(f);
+  const rubros = fd.getAll("rubros"), otro = (fd.get("otro")||"").trim(),
+        lejos = (fd.get("lejos")||"").trim(), frec = fd.get("frecuencia")||"";
+  if (!rubros.length && !otro && !lejos) { alertaSuave("Marcá o escribí al menos una cosa 🙂"); return; }
+  const btn = f.querySelector("button"); btn.disabled = true;
+  if (E.formId) {
+    const out = new FormData();
+    rubros.forEach(r => out.append(E.campos.rubros, r));
+    if (otro) out.append(E.campos.otro, otro);
+    if (lejos) out.append(E.campos.lejos, lejos);
+    if (frec) out.append(E.campos.frecuencia, frec);
+    try { await fetch(`https://docs.google.com/forms/d/e/${E.formId}/formResponse`, {method:"POST", mode:"no-cors", body:out}); } catch(e) {}
+  } else {
+    const txt = `Encuesta Drugstore Mollar I\nMe gustaría que vendan: ${[...rubros, otro].filter(Boolean).join(", ") || "-"}\nLo que busco lejos: ${lejos || "-"}\nVengo: ${frec || "-"}`;
+    window.open("https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(txt), "_blank");
+  }
+  f.querySelectorAll("fieldset").forEach(x => x.hidden = true);
+  btn.hidden = true;
+  document.getElementById("gracias").hidden = false;
+});
+function alertaSuave(msg){ const g = document.getElementById("gracias"); g.textContent = msg; g.hidden = false; setTimeout(()=>{g.hidden = true; g.textContent = "¡Gracias! Vamos a leer todas las respuestas.";}, 2500); }
+</script>
+</body>
+</html>
