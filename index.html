@@ -205,19 +205,6 @@
         <legend>¿Qué te gustaría encontrar acá?</legend>
         <textarea name="otro" rows="3" maxlength="500" placeholder="Escribí lo que se te ocurra, todo suma"></textarea>
       </fieldset>
-      <fieldset>
-        <legend>¿Qué es lo que más seguido tenés que salir a buscar lejos?</legend>
-        <textarea name="lejos" rows="3" maxlength="500" placeholder="Contanos con tus palabras"></textarea>
-      </fieldset>
-      <fieldset>
-        <legend>¿Cada cuánto venís al drugstore?</legend>
-        <div class="radios">
-          <label><input type="radio" name="frecuencia" value="Todos los días"> Todos los días</label>
-          <label><input type="radio" name="frecuencia" value="Varias veces por semana"> Varias veces por semana</label>
-          <label><input type="radio" name="frecuencia" value="De vez en cuando"> De vez en cuando</label>
-          <label><input type="radio" name="frecuencia" value="Todavía no vine"> Todavía no vine</label>
-        </div>
-      </fieldset>
       <button type="submit" class="btn btn-enviar">Enviar respuesta</button>
       <p class="gracias" id="gracias" hidden>¡Gracias! Vamos a leer todas las respuestas.</p>
     </form>
@@ -308,7 +295,7 @@ document.getElementById("form-encuesta").addEventListener("submit", async ev => 
   const f = ev.target, fd = new FormData(f);
   const rubros = [], otro = (fd.get("otro")||"").trim(),
         lejos = (fd.get("lejos")||"").trim(), frec = fd.get("frecuencia")||"";
-  if (!otro && !lejos) { alertaSuave("Escribí al menos una cosa 🙂"); return; }
+  if (!otro) { alertaSuave("Escribí al menos una cosa 🙂"); return; }
   const btn = f.querySelector("button"); btn.disabled = true;
   if (E.formId) {
     const out = new FormData();
