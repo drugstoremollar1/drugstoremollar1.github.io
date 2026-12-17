@@ -41,7 +41,9 @@
   .hero{position:relative;overflow:hidden;padding:64px 0 120px;
     background:linear-gradient(90deg,rgba(251,240,220,.96) 0%,rgba(251,240,220,.88) 38%,rgba(251,240,220,.35) 70%,rgba(251,240,220,.15) 100%),url(https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Larebe_287.jpg/1920px-Larebe_287.jpg) center 55%/cover no-repeat}
   .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:90px;background:linear-gradient(rgba(251,240,220,0),var(--crema));pointer-events:none}
-  .hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center}
+  .hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;grid-template-areas:"texto logo";gap:36px;align-items:center}
+  .hero-texto{grid-area:texto}
+  .hero-logo{grid-area:logo}
   .hero h1{font-size:clamp(2.4rem,6.5vw,4.4rem);letter-spacing:.005em}
   .hero h1 em{font-style:normal;color:var(--oliva)}
   .hero p{font-size:1.12rem;color:var(--gris);max-width:44ch;margin:18px 0 28px}
@@ -56,7 +58,39 @@
   .btn-wa{background:var(--wa);color:#fff}
   .btn-sec{background:var(--papel);border:2px solid var(--cafe);color:var(--cafe)}
   .btn svg{width:20px;height:20px;flex:none}
-    .hero .wrap{position:relative;z-index:1}
+  .hero .wrap{position:relative;z-index:1}
+
+  /* ===== Modo fiestas (se activa solo por fecha, ver CONFIG.fiestas) ===== */
+  .fiestas-card{grid-area:card;display:none}
+  .hero.modo-fiestas .wrap{grid-template-columns:.9fr 1.1fr;grid-template-areas:"logo card" "texto card";row-gap:18px;align-items:center}
+  .hero.modo-fiestas .hero-logo{max-width:270px}
+  .hero.modo-fiestas .hero-texto{text-align:center;align-self:start}
+  .hero.modo-fiestas .hero-texto p,.hero.modo-fiestas .hero-texto .estado{display:none}
+  .hero.modo-fiestas .hero-texto h1{font-size:clamp(1.9rem,3.6vw,2.6rem);margin-bottom:18px}
+  .hero.modo-fiestas .botones{justify-content:center}
+  .hero.modo-fiestas .fiestas-card{display:block}
+  .fiestas-card{position:relative;background:radial-gradient(circle at 15% 20%,rgba(255,255,255,.08) 0 2px,transparent 3px) 0 0/46px 46px,radial-gradient(circle at 70% 60%,rgba(255,236,170,.10) 0 1.5px,transparent 2.5px) 0 0/62px 62px,linear-gradient(160deg,#a8231d,#7a1513 70%,#5e0f0e);
+    color:#fff4e0;border-radius:24px;padding:58px 30px 28px;border:3px solid #d9a441;outline:6px solid rgba(122,21,19,.25);box-shadow:0 22px 44px rgba(60,10,8,.35);overflow:hidden}
+  .fiestas-card::after{content:"";position:absolute;inset:8px;border:1px dashed rgba(243,217,138,.45);border-radius:17px;pointer-events:none}
+  .guirnalda{position:absolute;top:0;left:0;width:100%;height:56px}
+  .guirnalda .foco{animation:titila 1.8s ease-in-out infinite}
+  .guirnalda .foco:nth-child(3n){animation-delay:.6s}.guirnalda .foco:nth-child(3n+1){animation-delay:1.2s}
+  @keyframes titila{0%,100%{opacity:1}50%{opacity:.35}}
+  @media (prefers-reduced-motion:reduce){.guirnalda .foco{animation:none}}
+  .fiestas-card .ceja{display:flex;align-items:center;justify-content:center;gap:10px;font-family:"Zilla Slab";font-weight:700;letter-spacing:.2em;text-transform:uppercase;font-size:.85rem;color:#f3d98a}
+  .fiestas-card h2{color:#fff4e0;text-align:center;font-size:clamp(1.9rem,3.8vw,2.6rem);margin:6px 0 2px;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+  .fiestas-card .fechas{text-align:center;font-family:"Zilla Slab";font-weight:700;font-size:1.08rem;color:#f3d98a;margin-bottom:18px}
+  .lista-fiestas{list-style:none;background:rgba(255,244,224,.08);border-radius:14px;padding:4px 16px}
+  .lista-fiestas li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 0;border-bottom:1px dashed rgba(243,217,138,.35)}
+  .lista-fiestas li:last-child{border-bottom:0}
+  .lista-fiestas li > span:first-child{font-family:"Zilla Slab";font-weight:700;font-size:1.12rem}
+  .lista-fiestas li > span:last-child{text-align:right;font-weight:600}
+  .lista-fiestas li small{display:block;font-weight:500;color:#f3d98a;font-size:.82rem}
+  .lista-fiestas li.hoy > span:first-child::after{content:" · hoy";color:#f3d98a;font-size:.85rem}
+  .hero .fiestas-card .picaro{margin:16px 0 0;max-width:none;text-align:center;font-size:.98rem;color:#fff4e0}
+  .fiestas-card .picaro a{color:#f3d98a;font-weight:700}
+  .fiestas-card .estado-f{display:flex;justify-content:center;margin-top:14px}
+  .fiestas-card .estado{margin:0;background:#fff4e0;color:var(--cafe);border-color:#d9a441}
 
   /* Secciones */
   section{padding:72px 0}
@@ -77,7 +111,7 @@
   .dos{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
   .horarios{list-style:none;border-top:1px solid rgba(255,248,234,.3)}
   .horarios li{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid rgba(255,248,234,.3)}
-  .horarios li span:first-child{font-family:"Zilla Slab";font-weight:700;font-size:1.05rem}
+  .horarios li > span:first-child{font-family:"Zilla Slab";font-weight:700;font-size:1.05rem}
   .horarios li.hoy{color:#f3d98a}
   .mapa{border-radius:16px;overflow:hidden;border:3px solid var(--papel);aspect-ratio:4/3;background:#3b4412}
   .mapa iframe{width:100%;height:100%;border:0;display:block}
@@ -118,8 +152,10 @@
   .flotante svg{width:30px;height:30px;fill:#fff}
 
   @media (max-width:780px){
-    .hero .wrap{grid-template-columns:1fr}
-    .hero-logo{order:-1;max-width:230px}
+    .hero .wrap,.hero.modo-fiestas .wrap{grid-template-columns:1fr;grid-template-areas:"logo" "texto"}
+    .hero.modo-fiestas .wrap{grid-template-areas:"logo" "card" "texto"}
+    .hero-logo,.hero.modo-fiestas .hero-logo{max-width:220px;justify-self:center}
+    .fiestas-card{padding:54px 18px 24px}
     .hero{padding:32px 0 90px;text-align:center;background:linear-gradient(rgba(251,240,220,.55),rgba(251,240,220,.92) 45%),url(https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Larebe_287.jpg/1920px-Larebe_287.jpg) center/cover no-repeat}
     .hero p{margin-left:auto;margin-right:auto}
     .botones{justify-content:center}
@@ -140,7 +176,7 @@
 <!-- PORTADA -->
 <div class="hero">
   <div class="wrap">
-    <div>
+    <div class="hero-texto">
       <div class="estado" id="estado"><span class="punto"></span><span id="estado-txt">Consultá horarios</span></div>
       <h1>Lo que te falta, <em>a la vuelta de casa.</em></h1>
       <p>El drugstore del barrio El Mollar I, en Cerrillos. Bebidas frías, almacén, golosinas y lo de todos los días, sin ir hasta el centro.</p>
@@ -153,6 +189,32 @@
       </div>
     </div>
     <img class="hero-logo" src="logo.webp" alt="Logo Drugstore Mollar I">
+
+    <!-- TARJETA DE FIESTAS (se muestra sola hasta la fecha de CONFIG.fiestas.hasta) -->
+    <aside class="fiestas-card" id="fiestas" aria-label="Horario de fiestas">
+      <svg class="guirnalda" viewBox="0 0 400 56" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 8 Q50 40 100 14 T200 14 T300 14 T400 8" fill="none" stroke="#2f3a10" stroke-width="2.5"/>
+        <g>
+          <circle class="foco" cx="25" cy="25" r="6" fill="#f3d98a"/>
+          <circle class="foco" cx="62" cy="30" r="6" fill="#6fbf4a"/>
+          <circle class="foco" cx="100" cy="16" r="6" fill="#ffffff"/>
+          <circle class="foco" cx="135" cy="27" r="6" fill="#f3d98a"/>
+          <circle class="foco" cx="170" cy="26" r="6" fill="#6fbf4a"/>
+          <circle class="foco" cx="200" cy="16" r="6" fill="#ffffff"/>
+          <circle class="foco" cx="235" cy="27" r="6" fill="#f3d98a"/>
+          <circle class="foco" cx="270" cy="26" r="6" fill="#6fbf4a"/>
+          <circle class="foco" cx="300" cy="16" r="6" fill="#ffffff"/>
+          <circle class="foco" cx="338" cy="28" r="6" fill="#f3d98a"/>
+          <circle class="foco" cx="375" cy="20" r="6" fill="#6fbf4a"/>
+        </g>
+      </svg>
+      <div class="ceja">✦ Horario de fiestas ✦</div>
+      <h2>¡Felices Fiestas!</h2>
+      <div class="fechas" id="fiestas-fechas"></div>
+      <ul class="lista-fiestas" id="lista-fiestas"></ul>
+      <p class="picaro">¿Pasadas las 23:30? <a class="js-wa" href="#" target="_blank" rel="noopener">Escribinos por privado</a> 😏</p>
+      <div class="estado-f"><div class="estado" id="estado-f"><span class="punto"></span><span id="estado-f-txt"></span></div></div>
+    </aside>
   </div>
 
 </div>
@@ -178,7 +240,7 @@
     <div>
       <span class="cinta">Horarios</span>
       <h2 class="tit">Cuándo venir</h2>
-      <p class="sub">🎄 Horario de fiestas: viernes y sábados hasta las 23 h. Si tenés dudas, escribinos antes de venir.</p>
+      <p class="sub">Si tenés dudas, escribinos antes de venir.</p>
       <ul class="horarios" id="lista-horarios"></ul>
     </div>
     <div>
@@ -250,6 +312,23 @@ const CONFIG = {
     6: "09:00-16:00,18:30-23:00",
     0: "12:00-15:00,19:00-21:00"
   },
+  // Horario de fiestas: entre "desde" y "hasta" (inclusive) se usa este horario para el
+  // cartel Abierto/Cerrado. La tarjeta navideña del inicio se ve hasta "hasta" y después
+  // desaparece sola (la portada vuelve a la normal).
+  fiestas: {
+    desde: "2026-12-21",
+    hasta: "2027-01-10",
+    deCorrido: [5, 6],
+    horarios: {
+      1: "09:00-15:00",
+      2: "09:00-15:00",
+      3: "09:00-15:00",
+      4: "09:00-15:00",
+      5: "10:00-23:30",
+      6: "10:00-23:30",
+      0: "12:00-15:00,19:00-21:00"
+    }
+  },
   // Encuesta: las respuestas se guardan en un Formulario de Google (cuenta del drugstore).
   // Si formId queda vacío, la encuesta se manda por WhatsApp como respaldo.
   encuesta: {
@@ -273,19 +352,49 @@ const hoy = ahora.getDay();
 const minAhora = ahora.getHours()*60 + ahora.getMinutes();
 const aMin = t => { const [h,m] = t.split(":").map(Number); return (h===0&&m===0) ? 1440 : h*60+m; };
 
-const ul = document.getElementById("lista-horarios");
-orden.forEach(d => {
-  const li = document.createElement("li");
-  if (d === hoy) li.className = "hoy";
-  const txt = CONFIG.horarios[d] ? CONFIG.horarios[d].split(",").map(r => r.replace("-"," a ")).join(" y ") : "Cerrado";
-  li.innerHTML = `<span>${dias[d]}${d===hoy?" (hoy)":""}</span><span>${txt}</span>`;
-  ul.appendChild(li);
-});
+const hhmm = t => t.replace(/^0/, "");
+const txtTurnos = h => h ? h.split(",").map(r => `<span style="white-space:nowrap">${r.split("-").map(hhmm).join(" a ")}</span>`).join(" y ") : "Cerrado";
+const nombreGrupo = g => g.length === 1 ? dias[g[0]] : g.length === 2 ? `${dias[g[0]]} y ${dias[g[1]].toLowerCase()}` : `${dias[g[0]]} a ${dias[g[g.length-1]].toLowerCase()}`;
+// Agrupa días seguidos con el mismo horario (ej. "Lunes a jueves")
+function grupos(h){
+  const out = [];
+  orden.forEach(d => { const u = out[out.length-1]; if (u && h[u[0]] === h[d]) u.push(d); else out.push([d]); });
+  return out;
+}
+function pintarLista(ul, h, extra){
+  grupos(h).forEach(g => {
+    const li = document.createElement("li");
+    if (g.includes(hoy)) li.className = "hoy";
+    li.innerHTML = `<span>${nombreGrupo(g)}</span><span>${txtTurnos(h[g[0]])}${extra ? extra(g) : ""}</span>`;
+    ul.appendChild(li);
+  });
+}
+pintarLista(document.getElementById("lista-horarios"), CONFIG.horarios);
 
-const turnos = (CONFIG.horarios[hoy]||"").split(",").filter(Boolean);
+// ¿Estamos en fiestas?
+const F = CONFIG.fiestas;
+const hoyISO = `${ahora.getFullYear()}-${String(ahora.getMonth()+1).padStart(2,"0")}-${String(ahora.getDate()).padStart(2,"0")}`;
+const enFiestas = F && hoyISO >= F.desde && hoyISO <= F.hasta;
+const mostrarTarjeta = F && hoyISO <= F.hasta;
+const horariosHoy = enFiestas ? F.horarios : CONFIG.horarios;
+
+const turnos = (horariosHoy[hoy]||"").split(",").filter(Boolean);
 const abierto = turnos.some(r => { const [a,b] = r.split("-"); return minAhora >= aMin(a) && minAhora < aMin(b); });
 document.getElementById("estado").classList.add(abierto ? "abierto" : "cerrado");
 document.getElementById("estado-txt").textContent = abierto ? "Abierto ahora" : "Cerrado ahora";
+
+if (mostrarTarjeta) {
+  document.querySelector(".hero").classList.add("modo-fiestas");
+  const fecha = iso => { const [y,m,d] = iso.split("-").map(Number); return `${d} de ${["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"][m-1]}`; };
+  document.getElementById("fiestas-fechas").textContent = `Del ${fecha(F.desde)} al ${fecha(F.hasta)}`;
+  const ulF = document.getElementById("lista-fiestas");
+  pintarLista(ulF, F.horarios, g => F.deCorrido.includes(g[0]) ? "<small>de corrido</small>" : "");
+  if (!enFiestas) ulF.querySelectorAll(".hoy").forEach(li => li.classList.remove("hoy"));
+  const ef = document.getElementById("estado-f");
+  if (enFiestas) { ef.classList.add(abierto ? "abierto" : "cerrado"); document.getElementById("estado-f-txt").textContent = abierto ? "Abierto ahora" : "Cerrado ahora"; }
+  else { document.getElementById("estado-f-txt").textContent = `Arranca el ${fecha(F.desde)} 🎄`; }
+}
+
 document.getElementById("anio").textContent = new Date().getFullYear();
 
 // ---- Encuesta ----
