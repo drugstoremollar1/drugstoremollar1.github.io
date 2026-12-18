@@ -90,11 +90,12 @@
   .lista-fiestas li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 0;border-bottom:1px dashed rgba(243,217,138,.35)}
   .lista-fiestas li:last-child{border-bottom:0}
   .lista-fiestas li > span:first-child{font-family:"Zilla Slab";font-weight:700;font-size:1.12rem}
-  .lista-fiestas li > span:last-child{text-align:right;font-weight:600}
+  .lista-fiestas li > span:nth-of-type(2){text-align:right;font-weight:600}
   .lista-fiestas li small{display:block;font-weight:500;color:#f3d98a;font-size:.82rem}
   .lista-fiestas li.hoy > span:first-child::after{content:" · hoy";color:#f3d98a;font-size:.85rem}
-  .hero .fiestas-card .picaro{margin:16px 0 0;max-width:none;text-align:center;font-size:.98rem;color:#fff4e0}
-  .fiestas-card .picaro a{color:#f3d98a;font-weight:700}
+  .lista-fiestas li{flex-wrap:wrap}
+  .nota-picara{flex-basis:100%;margin-top:6px;text-align:right;font-size:.92rem;color:#fff4e0}
+  .nota-picara a{color:#f3d98a;font-weight:700}
   .fiestas-card .estado-f{display:flex;justify-content:center;margin-top:14px}
   .fiestas-card .estado{margin:0;background:#fff4e0;color:var(--cafe);border-color:#d9a441}
 
@@ -228,7 +229,6 @@
       <h2>¡Felices Fiestas!</h2>
       <div class="fechas" id="fiestas-fechas"></div>
       <ul class="lista-fiestas" id="lista-fiestas"></ul>
-      <p class="picaro">¿Pasadas las 23:30? <a class="js-wa" href="#" target="_blank" rel="noopener">Escribinos por privado</a> 😏</p>
       <div class="estado-f"><div class="estado" id="estado-f"><span class="punto"></span><span id="estado-f-txt"></span></div></div>
     </aside>
   </div>
@@ -377,11 +377,11 @@ function grupos(h){
   orden.forEach(d => { const u = out[out.length-1]; if (u && h[u[0]] === h[d]) u.push(d); else out.push([d]); });
   return out;
 }
-function pintarLista(ul, h, extra){
+function pintarLista(ul, h, extra, nota){
   grupos(h).forEach(g => {
     const li = document.createElement("li");
     if (g.includes(hoy)) li.className = "hoy";
-    li.innerHTML = `<span>${nombreGrupo(g)}</span><span>${txtTurnos(h[g[0]])}${extra ? extra(g) : ""}</span>`;
+    li.innerHTML = `<span>${nombreGrupo(g)}</span><span>${txtTurnos(h[g[0]])}${extra ? extra(g) : ""}</span>${nota ? nota(g) : ""}`;
     ul.appendChild(li);
   });
 }
@@ -404,7 +404,8 @@ if (mostrarTarjeta) {
   const fecha = iso => { const [y,m,d] = iso.split("-").map(Number); return `${d} de ${["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"][m-1]}`; };
   document.getElementById("fiestas-fechas").textContent = `Del ${fecha(F.desde)} al ${fecha(F.hasta)}`;
   const ulF = document.getElementById("lista-fiestas");
-  pintarLista(ulF, F.horarios, g => F.deCorrido.includes(g[0]) ? "<small>de corrido</small>" : "");
+  pintarLista(ulF, F.horarios, g => F.deCorrido.includes(g[0]) ? "<small>de corrido</small>" : "",
+    g => F.deCorrido.includes(g[0]) ? `<div class="nota-picara">¿Pasadas las 23:30? <a href="${wa}" target="_blank" rel="noopener">Escribinos por privado</a> 😏</div>` : "");
   if (!enFiestas) ulF.querySelectorAll(".hoy").forEach(li => li.classList.remove("hoy"));
   const ef = document.getElementById("estado-f");
   if (enFiestas) { ef.classList.add(abierto ? "abierto" : "cerrado"); document.getElementById("estado-f-txt").textContent = abierto ? "Abierto ahora" : "Cerrado ahora"; }
