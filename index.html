@@ -68,13 +68,28 @@
 
   /* ===== Modo fiestas (se activa solo por fecha, ver CONFIG.fiestas) ===== */
   .fiestas-card{grid-area:card;display:none}
-  .hero.modo-fiestas .wrap{grid-template-columns:.9fr 1.1fr;grid-template-areas:"logo card" "texto card";row-gap:18px;align-items:center}
+  .hero.modo-fiestas .wrap{grid-template-columns:.9fr 1.1fr;grid-template-areas:"logo card" "texto card" "miga miga";row-gap:18px;align-items:center}
   .hero.modo-fiestas .hero-logo{max-width:270px}
   .hero.modo-fiestas .hero-texto{text-align:center;align-self:start}
   .hero.modo-fiestas .hero-texto p,.hero.modo-fiestas .hero-texto .estado{display:none}
   .hero.modo-fiestas .hero-texto h1{font-size:clamp(1.9rem,3.6vw,2.6rem);margin-bottom:18px}
   .hero.modo-fiestas .botones{justify-content:center}
   .hero.modo-fiestas .fiestas-card{display:block}
+  /* Tarjeta sanguchitos de miga (solo en modo fiestas) */
+  .miga-card{grid-area:miga;display:none;position:relative;padding:0;background:#fffaf0;border:3px solid #d9a441;outline:6px solid rgba(78,90,28,.18);border-radius:24px;overflow:hidden;box-shadow:0 18px 36px rgba(60,27,8,.18);margin-top:10px}
+  .hero.modo-fiestas .miga-card{display:grid;grid-template-columns:minmax(220px,.9fr) 1.1fr}
+  .miga-foto{position:relative;min-height:230px;background:url(miga.webp) center/cover}
+  .miga-foto .precio{position:absolute;left:14px;bottom:14px;background:#a8231d;color:#fff4e0;font-family:"Alfa Slab One";font-size:1.5rem;padding:8px 14px;border-radius:14px;border:2px solid #d9a441;box-shadow:0 6px 14px rgba(0,0,0,.25);line-height:1}
+  .miga-foto .precio small{display:block;font-family:"Zilla Slab";font-weight:700;font-size:.75rem;letter-spacing:.08em;color:#f3d98a;margin-top:3px}
+  .miga-info{padding:24px 26px;text-align:left}
+  .miga-info .ceja{font-family:"Zilla Slab";font-weight:700;letter-spacing:.18em;text-transform:uppercase;font-size:.8rem;color:#a8231d}
+  .miga-info h2{font-size:clamp(1.6rem,3vw,2.1rem);margin:4px 0 10px}
+  .miga-modos{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+  .miga-modos span{background:var(--oliva);color:var(--papel);font-family:"Zilla Slab";font-weight:700;font-size:.9rem;padding:5px 12px;border-radius:99px}
+  .miga-vars{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+  .miga-vars span{border:1.5px solid var(--borde);background:#fff;border-radius:99px;padding:4px 11px;font-size:.9rem;color:var(--cafe-osc)}
+  .hero .miga-info p{font-size:.9rem;margin:0 0 14px;color:var(--gris);max-width:none}
+  .miga-info .btn{padding:11px 18px}
   .fiestas-card{position:relative;background:radial-gradient(circle at 15% 20%,rgba(255,255,255,.08) 0 2px,transparent 3px) 0 0/46px 46px,radial-gradient(circle at 70% 60%,rgba(255,236,170,.10) 0 1.5px,transparent 2.5px) 0 0/62px 62px,linear-gradient(160deg,#a8231d,#7a1513 70%,#5e0f0e);
     color:#fff4e0;border-radius:24px;padding:58px 30px 28px;border:3px solid #d9a441;outline:6px solid rgba(122,21,19,.25);box-shadow:0 22px 44px rgba(60,10,8,.35);overflow:hidden}
   .fiestas-card::after{content:"";position:absolute;inset:8px;border:1px dashed rgba(243,217,138,.45);border-radius:17px;pointer-events:none}
@@ -160,7 +175,10 @@
 
   @media (max-width:780px){
     .hero .wrap,.hero.modo-fiestas .wrap{grid-template-columns:1fr;grid-template-areas:"logo" "texto"}
-    .hero.modo-fiestas .wrap{grid-template-areas:"logo" "card" "texto"}
+    .hero.modo-fiestas .wrap{grid-template-areas:"logo" "card" "miga" "texto"}
+    .hero.modo-fiestas .miga-card{grid-template-columns:1fr}
+    .miga-foto{min-height:200px}
+    .miga-info{padding:20px 18px}
     .hero-logo,.hero.modo-fiestas .hero-logo{max-width:220px;justify-self:center}
     .fiestas-card{padding:54px 18px 24px}
     .hero{padding:32px 0 90px;text-align:center;background:linear-gradient(rgba(251,240,220,.55),rgba(251,240,220,.92) 45%),url(https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Larebe_287.jpg/1920px-Larebe_287.jpg) center/cover no-repeat}
@@ -231,6 +249,24 @@
       <ul class="lista-fiestas" id="lista-fiestas"></ul>
       <div class="estado-f"><div class="estado" id="estado-f"><span class="punto"></span><span id="estado-f-txt"></span></div></div>
     </aside>
+
+    <!-- SANGUCHITOS DE MIGA (se muestra junto con la tarjeta de fiestas; datos en CONFIG.miga) -->
+    <section class="miga-card" id="miga" aria-label="Sanguchitos de miga">
+      <div class="miga-foto" role="img" aria-label="Sanguchitos de miga del Drugstore Mollar I">
+        <div class="precio" id="miga-precio"></div>
+      </div>
+      <div class="miga-info">
+        <div class="ceja">🎄 Para las fiestas</div>
+        <h2>Sanguchitos de miga</h2>
+        <div class="miga-modos"><span>Por encargue</span><span id="miga-bandeja"></span></div>
+        <div class="miga-vars" id="miga-vars"></div>
+        <p id="miga-nota"></p>
+        <a class="btn btn-wa" id="miga-wa" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg>
+          Encargá por WhatsApp
+        </a>
+      </div>
+    </section>
   </div>
 
 </div>
@@ -345,6 +381,14 @@ const CONFIG = {
       0: "12:00-15:00,19:00-21:00"
     }
   },
+  // Sanguchitos de miga (se muestran junto con la tarjeta de fiestas)
+  miga: {
+    precio: "$2.500",
+    bandeja: "Bandejitas listas de 3",
+    variedades: ["Jamón y queso", "Queso y tomate", "Jamón y lechuga", "Jamón y huevo", "Queso y huevo"],
+    nota: "Untados con mayonesa y crema.",
+    mensaje: "Hola! Quiero encargar sanguchitos de miga 🥪"
+  },
   // Encuesta: las respuestas se guardan en un Formulario de Google (cuenta del drugstore).
   // Si formId queda vacío, la encuesta se manda por WhatsApp como respaldo.
   encuesta: {
@@ -403,6 +447,14 @@ if (mostrarTarjeta) {
   document.querySelector(".hero").classList.add("modo-fiestas");
   const fecha = iso => { const [y,m,d] = iso.split("-").map(Number); return `${d} de ${["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"][m-1]}`; };
   document.getElementById("fiestas-fechas").textContent = `Del ${fecha(F.desde)} al ${fecha(F.hasta)}`;
+  const M = CONFIG.miga;
+  if (M) {
+    document.getElementById("miga-precio").innerHTML = `${M.precio}<small>CADA UNO</small>`;
+    document.getElementById("miga-bandeja").textContent = M.bandeja;
+    document.getElementById("miga-vars").innerHTML = M.variedades.map(v => `<span>${v}</span>`).join("");
+    document.getElementById("miga-nota").textContent = M.nota;
+    document.getElementById("miga-wa").href = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(M.mensaje);
+  }
   const ulF = document.getElementById("lista-fiestas");
   pintarLista(ulF, F.horarios, g => F.deCorrido.includes(g[0]) ? "<small>de corrido</small>" : "",
     g => F.deCorrido.includes(g[0]) ? `<div class="nota-picara">¿Pasadas las 23 h? <a href="${wa}" target="_blank" rel="noopener">Escribinos por privado</a> 😏</div>` : "");
